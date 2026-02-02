@@ -1,0 +1,31 @@
+<?php
+// config/db.php
+session_start();
+
+// $host = "localhost";
+// $dbname = "np03cs4a240290";
+// $username = "np03cs4a240290";
+// $password = "Q1XQRDU4VK";
+$host = "localhost";
+$dbname = "blog_platform";
+$username = "root";
+$password = "";
+
+try {
+    $conn = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+  
+    
+} catch (PDOException $e) {
+    die("Connection failed: " . $e->getMessage());
+}
+
+// XSS
+function clean_input($data) {
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
+    return $data;
+}
+?>
